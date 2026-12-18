@@ -1,132 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#635bdb">
-<title>译伴 · AI 多语言翻译助手 2.1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#3157d5">
+<title>译伴 2.2｜多语言游戏翻译助手</title>
 <style>
-:root{--primary:#635bdb;--primary2:#5148c8;--bg:#f5f6fb;--card:#fff;--text:#202238;--muted:#777b91;--line:#e7e8f0;--green:#159b72;--red:#d94b58}
+:root{--blue:#3157d5;--blue2:#2446b7;--bg:#f3f5fa;--card:#fff;--text:#172033;--muted:#68738a;--line:#e4e8f0;--green:#16865b;--red:#c53e4b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif}
-header{background:linear-gradient(135deg,#7169eb,#5148c8);color:white;padding:22px 18px 24px;border-radius:0 0 25px 25px}
-.head,main{max-width:760px;margin:auto}.brand{font-size:24px;font-weight:800}.sub{font-size:13px;opacity:.9;margin-top:5px}
-main{padding:14px 14px 36px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:12px;padding:12px 6px;font-weight:700}
-.tab.active{background:var(--primary);border-color:var(--primary);color:white}
-.count{display:inline-block;min-width:19px;padding:2px 5px;margin-left:3px;border-radius:20px;background:#ffffff35;font-size:11px}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 5px 18px #27264a0b}
-.langrow{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:end}
-label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}
-select,textarea{width:100%;font:inherit;color:var(--text);background:#fafaff;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}
-select:focus,textarea:focus{border-color:var(--primary)}select{min-height:46px}
-.swap{height:46px;border:0;border-radius:12px;background:#f0efff;color:var(--primary);font-size:20px}
-textarea{min-height:130px;resize:vertical;line-height:1.55}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
-.sectionhead strong{font-size:15px}.small{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
-button{font:inherit;cursor:pointer}.btn{border:0;border-radius:12px;padding:11px 14px;background:#f0efff;color:var(--primary);font-weight:650}
-.btn.primary{background:var(--primary);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}
-.voicebox{border:1px dashed #c9c6f7;background:#f8f7ff;border-radius:16px;padding:15px;text-align:center}
-.mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:30px;box-shadow:0 8px 20px #635bdb40;touch-action:none;user-select:none;-webkit-user-select:none}
-.mic.recording{background:var(--red);animation:pulse 1.15s infinite}@keyframes pulse{50%{box-shadow:0 0 0 13px #d94b5820}}
-.voicehint,.note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}.status{font-size:13px;min-height:20px;margin-top:8px;color:var(--muted)}
-.result{min-height:100px;background:#fafaff;border:1px solid var(--line);border-radius:12px;padding:13px;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#24243a;color:#fff;padding:10px 15px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center;z-index:10}.toast.show{opacity:1}
-.item{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fff}
-.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
-.itemmeta{font-size:12px;color:var(--muted)}.itemtext{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
-.empty{text-align:center;color:var(--muted);padding:32px 10px;font-size:14px}
-footer{text-align:center;color:#999bad;font-size:11px;padding:10px}
-@media(min-width:600px){main{padding-left:20px;padding-right:20px}.card{padding:20px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif}
+header{background:linear-gradient(135deg,#3157d5,#6b7ee8);color:white;padding:22px 18px 18px}
+header h1{margin:0;font-size:23px}header p{margin:7px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:1;min-width:66px;border:0;border-radius:10px;padding:10px 8px;background:#eef1f8;color:#526078;font-weight:700}
+nav button.active{background:var(--blue);color:#fff}
+main{max-width:760px;margin:auto;padding:14px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #1b2b4b08}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0;flex:1}
+label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:0 0 7px}
+select,input,textarea{width:100%;border:1px solid #dce2ed;border-radius:11px;padding:12px;background:#fff;color:var(--text);font:inherit;font-size:15px;outline:none}
+textarea{min-height:125px;resize:vertical;line-height:1.55}
+select:focus,input:focus,textarea:focus{border-color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.primary,.secondary,.danger{border:0;border-radius:11px;padding:12px 14px;font-weight:750}
+.primary{background:var(--blue);color:#fff}.primary:active{background:var(--blue2)}
+.secondary{background:#edf1fb;color:var(--blue)}.danger{background:#fff0f1;color:var(--red)}
+.action-row{display:flex;gap:9px;margin-top:11px}.action-row button{flex:1}
+.switchline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.switchline strong{font-size:14px}.switchline small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.toggle{width:48px;height:27px;appearance:none;background:#cbd2df;border-radius:20px;position:relative;flex:none;cursor:pointer}
+.toggle:checked{background:var(--blue)}.toggle:before{content:"";position:absolute;width:21px;height:21px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.15s}.toggle:checked:before{left:24px}
+#result{min-height:105px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:16px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px}
+.record{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.record .meta{font-size:12px;color:var(--muted);margin-bottom:7px}
+.record .src{font-size:14px;margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.record .dst{font-size:14px;color:#263b72;white-space:pre-wrap;overflow-wrap:anywhere}
+.record .tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.record .tools button{padding:7px 10px;border-radius:8px;border:0;background:#edf1fb;color:#3157d5;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px}
+.termrow{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:8px 0}
+.termrow input{padding:10px;font-size:14px}
+.termrow button{border:0;border-radius:9px;background:#fff0f1;color:var(--red);padding:0 10px}
+.pill{display:inline-block;background:#edf1fb;color:#3157d5;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700}
+footer{text-align:center;color:#8b94a6;font-size:11px;padding:18px}
+@media(max-width:420px){main{padding:10px}.card{padding:13px}.row{gap:7px}.action-row{gap:7px}.primary,.secondary{padding:11px 8px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">🌐 译伴</div><div class="sub">让语言交流更简单 · 文字、语音、历史与收藏</div></div></header>
-<main>
-<nav class="tabs" aria-label="主导航">
-<button class="tab active" data-page="translatePage">翻译</button>
-<button class="tab" data-page="historyPage">历史 <span class="count" id="historyCount">0</span></button>
-<button class="tab" data-page="favoritesPage">收藏 <span class="count" id="favoriteCount">0</span></button>
+<header><h1>译伴 2.2</h1><p>多语言互译 · 多款游戏通用 · 历史记录与术语收藏</p></header>
+<nav>
+<button class="active" data-tab="translate">翻译</button>
+<button data-tab="history">历史</button>
+<button data-tab="favorites">收藏</button>
+<button data-tab="terms">游戏术语</button>
 </nav>
-<section id="translatePage">
-<section class="card">
-<div class="langrow">
-<div><label for="sourceLang">源语言</label><select id="sourceLang">
-<option value="auto">自动识别</option><option value="zh-CN" selected>中文（简体）</option><option value="ja">日语</option><option value="en">英语</option><option value="ko">韩语</option><option value="fr">法语</option><option value="de">德语</option><option value="es">西班牙语</option><option value="pt">葡萄牙语</option><option value="ru">俄语</option>
-</select></div>
-<button class="swap" id="swapBtn" aria-label="交换语言">⇄</button>
-<div><label for="targetLang">目标语言</label><select id="targetLang">
-<option value="zh-CN">中文（简体）</option><option value="ja" selected>日语</option><option value="en">英语</option><option value="ko">韩语</option><option value="fr">法语</option><option value="de">德语</option><option value="es">西班牙语</option><option value="pt">葡萄牙语</option><option value="ru">俄语</option>
-</select></div>
-</div></section>
-<section class="card">
-<div class="sectionhead"><strong>🎙️ 按住说话</strong><span class="small">语音输入</span></div>
-<div class="voicebox"><button id="micBtn" class="mic" type="button" aria-label="按住说话">🎤</button>
-<div class="voicehint" id="voiceHint">按住麦克风说话，松开后识别并翻译</div><div class="status" id="voiceStatus" aria-live="polite">等待开始</div></div>
-<p class="note">首次使用请允许浏览器访问麦克风。语音识别由浏览器提供，需联网且支持 Web Speech API；部分 Android 浏览器可能不支持。你也可以直接输入文字。</p>
+<main>
+<section id="translate" class="panel active">
+ <div class="card">
+  <div class="switchline"><div><strong>游戏翻译模式</strong><small>适合剧情、任务、角色、技能、装备和道具文本</small></div><input id="gameMode" class="toggle" type="checkbox" checked aria-label="游戏翻译模式"></div>
+  <div class="hint">开启后会优先应用你保存的游戏术语。可在“游戏术语”页面自行添加或修改。</div>
+ </div>
+ <div class="card">
+  <div class="row">
+   <div><label for="fromLang">原文语言</label><select id="fromLang"></select></div>
+   <div style="flex:0 0 44px;padding-top:22px"><button id="swap" class="secondary" style="width:100%;padding:10px 0">⇄</button></div>
+   <div><label for="toLang">目标语言</label><select id="toLang"></select></div>
+  </div>
+  <div style="margin-top:14px"><label for="category">游戏文本类型</label><select id="category"><option>自动/通用</option><option>剧情对话</option><option>任务说明</option><option>角色名称</option><option>技能效果</option><option>装备道具</option><option>系统界面</option></select></div>
+  <div style="margin-top:14px"><label for="source">输入文字</label><textarea id="source" placeholder="输入或粘贴游戏文本……"></textarea></div>
+  <div class="action-row"><button id="clear" class="secondary">清空</button><button id="translateBtn" class="primary">开始翻译</button></div>
+  <div class="action-row"><button id="holdMic" class="secondary">🎙️ 按住说话</button><button id="speakSource" class="secondary">朗读原文</button></div>
+  <div class="hint">语音识别需要浏览器支持并允许麦克风权限。按住按钮说话，松开后自动识别并翻译。</div>
+  <div id="status" class="status" aria-live="polite"></div>
+ </div>
+ <div class="card">
+  <div class="row" style="align-items:center"><strong>翻译结果</strong><span class="pill" id="modeBadge" style="text-align:center">游戏模式</span></div>
+  <div id="result" style="margin-top:12px">译文会显示在这里。</div>
+  <div class="action-row"><button id="copyResult" class="secondary">复制译文</button><button id="speakResult" class="secondary">朗读译文</button><button id="favoriteResult" class="secondary">☆ 收藏</button></div>
+ </div>
+ <div class="hint">当前使用 MyMemory 公共翻译服务，免费使用但可能有次数/速度限制；并非 OpenAI 模型。重要游戏剧情和专有名词建议核对。</div>
 </section>
-<section class="card">
-<div class="sectionhead"><strong>输入内容</strong><span class="small" id="charCount">0 字</span></div>
-<textarea id="sourceText" placeholder="输入文字，或按住上方麦克风说话……"></textarea>
-<div class="actions"><button class="btn primary" id="translateBtn">翻译</button><button class="btn" id="clearBtn">清空</button><button class="btn" id="pasteBtn">粘贴</button></div>
+<section id="history" class="panel">
+ <div class="card"><div class="row"><strong>翻译历史</strong><button id="clearHistory" class="danger" style="flex:0 0 auto">清空历史</button></div><div id="historyList"></div></div>
 </section>
-<section class="card">
-<div class="sectionhead"><strong>翻译结果</strong><span class="small" id="resultLabel">等待翻译</span></div>
-<div class="result" id="resultText">翻译结果会显示在这里。</div>
-<div class="actions"><button class="btn" id="copyBtn">复制译文</button><button class="btn" id="speakBtn">🔊 朗读译文</button><button class="btn" id="favoriteBtn">☆ 收藏这条</button></div>
+<section id="favorites" class="panel">
+ <div class="card"><div class="row"><strong>我的收藏</strong><span class="pill">本机保存</span></div><div id="favoriteList"></div></div>
 </section>
-</section>
-<section id="historyPage" hidden>
-<section class="card"><div class="sectionhead"><strong>翻译历史</strong><button class="btn" id="clearHistoryBtn">清空历史</button></div><div id="historyList"></div></section>
-</section>
-<section id="favoritesPage" hidden>
-<section class="card"><div class="sectionhead"><strong>我的收藏</strong><span class="small">保存喜欢的翻译</span></div><div id="favoritesList"></div></section>
-</section>
-<footer>译伴 2.1 · 历史和收藏保存在当前浏览器 · 请核对重要内容的翻译准确性</footer>
-</main>
-<div class="toast" id="toast"></div>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const sourceLang=$("sourceLang"),targetLang=$("targetLang"),sourceText=$("sourceText");
-const HISTORY_KEY="yiban_translation_history_v21",FAVORITES_KEY="yiban_translation_favorites_v21";
-const PLACEHOLDER="翻译结果会显示在这里。";
-let recognition=null,isRecording=false,finalTranscript="",shouldTranslateAfterSpeech=false,lastTranslation=null;
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
-function langName(code){return ({auto:"自动识别","zh-CN":"中文","ja":"日语",en:"英语",ko:"韩语",fr:"法语",de:"德语",es:"西班牙语",pt:"葡萄牙语",ru:"俄语"})[code]||code}
-function speechCode(code){return code==="auto"?"zh-CN":code}
-function readStore(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
-function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){toast("本地保存失败，可能是浏览器存储空间不足");return false}}
-function getHistory(){return readStore(HISTORY_KEY)}
-function getFavorites(){return readStore(FAVORITES_KEY)}
-function updateCounts(){$("historyCount").textContent=getHistory().length;$("favoriteCount").textContent=getFavorites().length}
-function updateCount(){$("charCount").textContent=sourceText.value.length+" 字"}
-function switchPage(page){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));["translatePage","historyPage","favoritesPage"].forEach(id=>$(id).hidden=id!==page);if(page==="historyPage")renderHistory();if(page==="favoritesPage")renderFavorites();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchPage(b.dataset.page)));
-sourceText.addEventListener("input",updateCount);
-$("swapBtn").addEventListener("click",()=>{if(sourceLang.value==="auto"){toast("自动识别不能直接交换，请先选择源语言");return}const old=sourceLang.value;sourceLang.value=targetLang.value;targetLang.value=old;const oldText=sourceText.value;sourceText.value=$("resultText").textContent===PLACEHOLDER?"":$("resultText").textContent;$("resultText").textContent=oldText||PLACEHOLDER;lastTranslation=null;updateCount()});
-function saveHistory(record){const list=getHistory();list.unshift(record);writeStore(HISTORY_KEY,list.slice(0,100));updateCounts()}
-async function translate(){const original=sourceText.value.trim();if(!original){toast("请先输入文字或说话");return}const sl=sourceLang.value,tl=targetLang.value;$("translateBtn").disabled=true;$("resultLabel").textContent="正在翻译…";$("resultText").textContent="正在翻译，请稍候…";try{const apiSource=sl==="auto"?"autodetect":sl;const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(original)+"&langpair="+encodeURIComponent(apiSource+"|"+tl);const res=await fetch(url);if(!res.ok)throw new Error("网络请求失败");const data=await res.json();const translated=data?.responseData?.translatedText;if(!translated)throw new Error(data?.responseDetails||"暂时无法取得翻译结果");$("resultText").textContent=translated;$("resultLabel").textContent=langName(tl)+" · 翻译完成";lastTranslation={id:Date.now().toString()+"-"+Math.random().toString(36).slice(2,7),source:original,translated,sourceLang:sl,targetLang:tl,time:new Date().toISOString()};saveHistory(lastTranslation);$("favoriteBtn").textContent=isFavorite(lastTranslation)?"★ 已收藏":"☆ 收藏这条";}catch(e){$("resultText").textContent="翻译暂时失败："+e.message+"。请检查网络后重试。";$("resultLabel").textContent="翻译失败"}finally{$("translateBtn").disabled=false}}
-$("translateBtn").addEventListener("click",translate);
-$("clearBtn").addEventListener("click",()=>{sourceText.value="";$("resultText").textContent=PLACEHOLDER;$("resultLabel").textContent="等待翻译";lastTranslation=null;$("favoriteBtn").textContent="☆ 收藏这条";updateCount()});
-$("copyBtn").addEventListener("click",async()=>{const t=$("resultText").textContent;if(!t||t===PLACEHOLDER){toast("没有可复制的译文");return}try{await navigator.clipboard.writeText(t);toast("已复制译文")}catch(e){toast("复制失败，请长按文字手动复制")}});
-$("pasteBtn").addEventListener("click",async()=>{try{sourceText.value=await navigator.clipboard.readText();updateCount()}catch(e){toast("浏览器不允许读取剪贴板，请长按输入框粘贴")}});
-$("speakBtn").addEventListener("click",()=>{const t=$("resultText").textContent;if(!t||t===PLACEHOLDER){toast("没有可朗读的译文");return}if(!("speechSynthesis"in window)){toast("当前浏览器不支持语音朗读");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=targetLang.value==="auto"?"zh-CN":targetLang.value;speechSynthesis.speak(u)});
-function isFavorite(record){return getFavorites().some(x=>x.id===record.id||x.source===record.source&&x.translated===record.translated&&x.sourceLang===record.sourceLang&&x.targetLang===record.targetLang)}
-$("favoriteBtn").addEventListener("click",()=>{if(!lastTranslation){toast("请先完成一条翻译");return}const list=getFavorites();const index=list.findIndex(x=>x.id===lastTranslation.id||x.source===lastTranslation.source&&x.translated===lastTranslation.translated&&x.sourceLang===lastTranslation.sourceLang&&x.targetLang===lastTranslation.targetLang);if(index>=0){list.splice(index,1);writeStore(FAVORITES_KEY,list);$("favoriteBtn").textContent="☆ 收藏这条";toast("已取消收藏")}else{list.unshift(lastTranslation);writeStore(FAVORITES_KEY,list);$("favoriteBtn").textContent="★ 已收藏";toast("已加入收藏")}updateCounts()});
-function safeText(value){return String(value??"")}
-function makeRecordCard(item,isFav){const wrap=document.createElement("article");wrap.className="item";const top=document.createElement("div");top.className="itemtop";const meta=document.createElement("div");meta.className="itemmeta";const date=new Date(item.time);meta.textContent=langName(item.sourceLang)+" → "+langName(item.targetLang)+" · "+(isNaN(date)? "":date.toLocaleString());top.append(meta);wrap.append(top);const a=document.createElement("div");a.className="itemtext";a.textContent="原文："+safeText(item.source);const b=document.createElement("div");b.className="itemtext";b.textContent="译文："+safeText(item.translated);wrap.append(a,b);const actions=document.createElement("div");actions.className="actions";const copy=document.createElement("button");copy.className="btn";copy.textContent="复制译文";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(safeText(item.translated));toast("已复制译文")}catch(e){toast("复制失败，请长按译文复制")}});const reuse=document.createElement("button");reuse.className="btn";reuse.textContent="再次使用";reuse.addEventListener("click",()=>{sourceLang.value=item.sourceLang;targetLang.value=item.targetLang;sourceText.value=item.source;$("resultText").textContent=item.translated;$("resultLabel").textContent=langName(item.targetLang)+" · 已载入记录";lastTranslation=item;$("favoriteBtn").textContent=isFavorite(item)?"★ 已收藏":"☆ 收藏这条";updateCount();switchPage("translatePage")});actions.append(copy,reuse);if(isFav){const remove=document.createElement("button");remove.className="btn";remove.textContent="取消收藏";remove.addEventListener("click",()=>{writeStore(FAVORITES_KEY,getFavorites().filter(x=>x.id!==item.id));renderFavorites();updateCounts();toast("已取消收藏")});actions.append(remove)}else{const del=document.createElement("button");del.className="btn";del.textContent="删除";del.addEventListener("click",()=>{writeStore(HISTORY_KEY,getHistory().filter(x=>x.id!==item.id));renderHistory();updateCounts()});actions.append(del)}wrap.append(actions);return wrap}
-function renderHistory(){const root=$("historyList");root.replaceChildren();const list=getHistory();if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="还没有翻译记录。完成一条翻译后会自动保存在这里。";root.append(e);return}list.forEach(x=>root.append(makeRecordCard(x,false)))}
-function renderFavorites(){const root=$("favoritesList");root.replaceChildren();const list=getFavorites();if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="还没有收藏内容。翻译完成后，点击「收藏这条」即可保存。";root.append(e);return}list.forEach(x=>root.append(makeRecordCard(x,true)))}
-$("clearHistoryBtn").addEventListener("click",()=>{if(!getHistory().length){toast("历史记录已经是空的");return}if(confirm("确定清空全部翻译历史吗？收藏内容不会受影响。")){writeStore(HISTORY_KEY,[]);renderHistory();updateCounts();toast("历史记录已清空")}});
-function setupRecognition(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("voiceStatus").textContent="当前浏览器不支持语音识别，请使用最新版 Chrome 或手动输入";$("micBtn").disabled=true;return}recognition=new SR();recognition.interimResults=true;recognition.continuous=true;recognition.onstart=()=>{$("voiceStatus").textContent="正在聆听…松开麦克风结束";$("micBtn").classList.add("recording");isRecording=true};recognition.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const part=e.results[i][0].transcript;if(e.results[i].isFinal)finalTranscript+=part;else interim+=part}sourceText.value=(finalTranscript+interim).trim();updateCount()};recognition.onerror=e=>{let msg="语音识别出错";if(e.error==="not-allowed"||e.error==="service-not-allowed")msg="麦克风权限未允许，请在浏览器网站设置中允许麦克风";else if(e.error==="no-speech")msg="没有听到声音，请再试一次";else if(e.error==="network")msg="语音识别网络连接失败";$("voiceStatus").textContent=msg;toast(msg)};recognition.onend=()=>{$("micBtn").classList.remove("recording");isRecording=false;$("voiceStatus").textContent=sourceText.value.trim()?"识别结束，正在准备翻译":"等待开始";if(shouldTranslateAfterSpeech&&sourceText.value.trim()){shouldTranslateAfterSpeech=false;translate()}else{shouldTranslateAfterSpeech=false}}}
-setupRecognition();
-function startRecording(e){if(!recognition){toast("当前浏览器不支持语音识别");return}if(isRecording)return;e.preventDefault();finalTranscript="";shouldTranslateAfterSpeech=true;sourceText.value="";updateCount();recognition.lang=speechCode(sourceLang.value);try{recognition.start()}catch(err){toast("语音启动中，请稍后再试")}}
-function stopRecording(e){if(e)e.preventDefault();if(recognition&&isRecording){try{recognition.stop()}catch(err){}}}
-const mic=$("micBtn");mic.addEventListener("pointerdown",startRecording);mic.addEventListener("pointerup",stopRecording);mic.addEventListener("pointercancel",stopRecording);mic.addEventListener("lostpointercapture",stopRecording);mic.addEventListener("contextmenu",e=>e.preventDefault());mic.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter")startRecording(e)});mic.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")stopRecording(e)});
-updateCounts();
-</script>
-</body>
-</html>
+<section id="terms" class="panel">
+ <div class="card">
+  <strong>游戏术语表</strong>
+  <p class="hint">添加常见游戏词汇的固定译法。启用游戏模式时，译伴会在翻译前将原文术语替换为你指定的译法。方向按当前“原文语言 → 目标语言”设置。</p>
+  <div class="row" style="margin-top:12px"><div><label for="termFrom">原文词语</la
