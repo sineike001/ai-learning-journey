@@ -1,2 +1,25 @@
-# ai-learning-journey
-My journey of learning AI and programming.
+# AI 学习之旅
+
+欢迎来到我的 AI 学习项目！
+
+## 关于项目
+
+这是一个记录我从零开始学习人工智能、编程和 GitHub 的公开项目。
+
+## 学习目标
+
+- 学习 GitHub 基础操作
+- 学习 Python 编程
+- 了解人工智能技术
+- 尝试开发实用的 AI 工具
+
+## 学习计划
+
+1. GitHub 入门
+2. Python 基础
+3. AI 基础知识
+4. 开发第一个 AI 项目
+
+## 更新记录
+
+- 2026-12-18：创建项目，开始 AI 学习之旅。
